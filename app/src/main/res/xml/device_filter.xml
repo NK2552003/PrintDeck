@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HP vendor 0x03F0 = 1008; printer class 7 -->
+    <usb-device vendor-id="1008" class="7" />
+    <usb-device vendor-id="1008" />
+</resources>
