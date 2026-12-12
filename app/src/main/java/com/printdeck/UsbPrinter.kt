@@ -16,6 +16,16 @@ class UsbPrinter(private val ctx: Context) {
         (0 until d.interfaceCount).any { d.getInterface(it).interfaceClass == UsbConstants.USB_CLASS_PRINTER }
     }
 
+    /** Diagnostic: every USB device Android can see, with interface classes. */
+    fun describeAll(): String {
+        val l = mgr.deviceList.values
+        if (l.isEmpty()) return "Android sees NO USB devices at all (check OTG toggle, adapter, cable, printer power)."
+        return l.joinToString("\n") { d ->
+            "VID=%04X PID=%04X %s\n  interfaces: %s".format(d.vendorId, d.productId, d.productName ?: "?",
+                (0 until d.interfaceCount).joinToString { val i = d.getInterface(it); "#${i.id}:class=${i.interfaceClass}/sub=${i.interfaceSubclass}" })
+        }
+    }
+
     fun requestPermission(d: UsbDevice, onResult: (Boolean) -> Unit) {
         if (mgr.hasPermission(d)) { onResult(true); return }
         val rx = object : BroadcastReceiver() {

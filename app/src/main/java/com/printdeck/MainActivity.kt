@@ -16,7 +16,7 @@ class MainActivity : AppCompatActivity() {
         fun say(t: String) = runOnUiThread { log.append(t + "\n") }
         val usb = UsbPrinter(this)
         btn.setOnClickListener {
-            val d = usb.findPrinters().firstOrNull() ?: return@setOnClickListener say("No USB printer found. Check OTG adapter + cable.")
+            val d = usb.findPrinters().firstOrNull() ?: return@setOnClickListener say("No USB printer found.\nUSB devices seen by Android:\n" + usb.describeAll())
             say("Found ${d.productName} VID=%04X PID=%04X".format(d.vendorId, d.productId))
             usb.requestPermission(d) { ok ->
                 if (!ok) return@requestPermission say("USB permission denied.")
